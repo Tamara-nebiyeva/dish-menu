@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body>
+    <div class="flex">
+        <div class=" p-[30px] w-[800px]">
+            <div class="flex flex-col gap-[20px] ">
+                <h1 class="flex justify-center text-[30px]">Elektron menyu</h1>
+                <select id="select1" class="bg-gray-100 h-[50px] px-[30px]">
+                    <optgroup>
+                        <option value="yemekler">Yemekler</option>
+                        <option value="plov">Plov</option>
+                        <option value="bozbas">Bozbas</option>
+                        <option value="dovga">Dovga</option>
+                        <option value="merci">Merci-supu</option>
+                        <option value="pomidor-yumurta">Pomidor-yumurta</option>
+                    </optgroup>
+                </select>
+                <select id="select2" class="bg-gray-100 h-[50px] px-[30px]">
+                    <optgroup>
+                        <option value="saladlar">Saladlar</option>
+                        <option value="Memoza">Memoza</option>
+                        <option value="Paytaxt">Paytaxt</option>
+                        <option value="coban">Coban</option>
+                        <option value="Nar">Nar</option>
+                        <option value="Sezar">Sezar</option>
+                    </optgroup>
+                </select>
+                <select id="select3" class="bg-gray-100 h-[50px] px-[30px]">
+                    <optgroup>
+                        <option value="Tursular">Tursular</option>
+                        <option value="Kleem">Kelem</option>
+                        <option value="Xiyar">Xiyar</option>
+                        <option value="Pomidor">Pomidor</option>
+                        <option value="Badimcan">Badimcan</option>
+                        <option value="Qarisik">Qarisik</option>
+                    </optgroup>
+                </select>
+                <select id="select4" class="bg-gray-100 h-[50px] px-[30px]">
+                    <optgroup>
+                        <option value="Ickiler">Ickiler</option>
+                        <option value="cola">cola</option>
+                        <option value="fanta">fanta</option>
+                        <option value="sprite">sprite</option>
+                        <option value="red-bull">red-bull</option>
+                        <option value="meyve-siresi">meyve-siresi</option>
+                    </optgroup>
+                </select>
+                <select id="select5" class="bg-gray-100 h-[50px] px-[30px]">
+                    <optgroup>
+                        <option value="souslar">souslar</option>
+                        <option value="plov">ketchup</option>
+                        <option value="bozbas">mayonez</option>
+                        <option value="dovga">sarimsaq</option>
+                        <option value="merci">cili</option>
+                        <option value="pomidor-yumurta">xardal</option>
+                    </optgroup>
+                </select>
+                <button onclick="tesdiqle()" class="h-[50px] bg-blue-500 text-white text-[18px]">Tesdiqle</button>
+            </div>
+        </div>
+        <div class=" w-[800px] p-[30px] flex flex-col gap-[20px]">
+            <h1 class="flex justify-center text-[30px]">Metbex</h1>
+            <div id="table" class="flex flex-wrap gap-[10px]">
+
+
+            </div>
+        </div>
+    </div>
+    <script src="./assets/js/data.js"></script>
+    <script>
+        let num = 0
+
+        const tableMenu = document.getElementById("table")
+        const select1 = document.getElementById("select1")
+        const select2 = document.getElementById("select2")
+        const select3 = document.getElementById("select3")
+        const select4 = document.getElementById("select4")
+        const select5 = document.getElementById("select5")
+
+    
+
+        function tesdiqle() {
+            
+            num += 1
+            tableMenu.innerHTML += `<div class="bg-gray-100 w-[330px] p-[10px] ">
+                    <h1 class="flex items-center justify-center">Masa ${num}</h1>
+                    <div class="flex flex-col gap-[10px]">
+                        <span>Yemek : ${(select1.value == 'yemekler') ? 'Yemək seçilməyib' : select1.value} </span>
+                        <span>Salat : ${(select2.value == 'saladlar') ? 'Salat secilmeyib' : select2.value}</span>
+                        <span>Turshu : ${(select3.value == 'Tursular') ? 'Turshu secilmeyib' : select3.value}</span>
+                        <span>icki : ${(select4.value == 'Ickiler') ? 'icki seçilməyib' : select4.value}</span>
+                        <span>Sous : ${(select5.value == 'souslar') ? 'sous seçilməyib' : select5.value}</span>
+                        <button onclick="completed(event)" class="bg-black text-white justify-start w-[200px] px-[15px] rounded-[6px]">Sifaris tamamlandi </button>
+                    </div>
+                    
+                </div>`
+        }
+        function completed(event){
+         event.currentTarget.parentElement.parentElement.innerHTML = ''        
+        }
+    </script>
+</body>
+
+</html>
